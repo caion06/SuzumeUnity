@@ -61,10 +61,10 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Gerencia timers, aplicação de pulo, gravidade, deslocamento e rotação
+    // No método Movement(), garante que o 'velocity' horizontal continua a usar o 'move' atual:
     private void Movement()
     {
-        // Atualiza tolerância de chão (evita falhas em desníveis pequenos)
+        // Atualiza tolerância de chão
         if (controller.isGrounded)
         {
             groundedGraceTimer = 0.1f;
@@ -74,13 +74,11 @@ public class PlayerController : MonoBehaviour
             groundedGraceTimer -= Time.deltaTime;
         }
 
-        // Reduz o tempo de trava inicial do pulo
         if (jumpLockTimer > 0f)
         {
             jumpLockTimer -= Time.deltaTime;
         }
 
-        // Mantém o personagem firme no chão quando não está pulando
         if (controller.isGrounded && verticalVelocity < 0f && jumpLockTimer <= 0f)
         {
             verticalVelocity = -3f;
@@ -91,24 +89,22 @@ public class PlayerController : MonoBehaviour
         {
             verticalVelocity = jumpForce;
             isJumping = true;
-            jumpLockTimer = 0.2f; // Ignora checagem de chão nos primeiros 0.2s do salto
+            jumpLockTimer = 0.2f;
             groundedGraceTimer = 0f;
 
-            anim.SetBool("IsRun", false);
             anim.CrossFadeInFixedTime("Jump", 0.1f);
             jumpRequested = false;
         }
 
-        // Aplica a aceleração da gravidade continuamente
         verticalVelocity += gravity * Time.deltaTime;
 
-        // Combina velocidade horizontal e vertical para mover o CharacterController
+        // A velocidade horizontal usa o 'move' capturado pelas teclas
         Vector3 velocity = move * speed;
         velocity.y = verticalVelocity;
 
         controller.Move(velocity * Time.deltaTime);
 
-        // Rotaciona suavemente o personagem na direção em que está se movendo
+        // Rotaciona o personagem se houver movimento
         if (move.sqrMagnitude > 0.01f)
         {
             Quaternion targetRotation = Quaternion.LookRotation(move);
@@ -116,22 +112,23 @@ public class PlayerController : MonoBehaviour
         }
     }
 
-    // Controla a transição de aterrissagem e o estado de corrida no Animator
+    // No HandleAnimations(), permitimos que o parâmetro Speed continue a atualizar mesmo logo após a aterrissagem:
     private void HandleAnimations()
     {
-        // Só verifica aterrissagem depois que o tempo mínimo do pulo passou
+        // Se estiver a saltar ativamente pela animação de pulo, evitamos sobrescrever de imediato,
+        // mas assim que o tempo de trava acabar e ele estiver no chão, atualizamos a Blend Tree com base no input (move.magnitude)
         if (controller.isGrounded && jumpLockTimer <= 0f)
         {
-            bool isMoving = move.sqrMagnitude > 0.01f;
-
-            // Ao tocar o chão após um pulo, faz transição suave para corrida ou parado
             if (isJumping)
             {
-                isJumping = false;
-                anim.CrossFadeInFixedTime(isMoving ? "Fast Run" : "Idle", 0.1f);
+                isJumping = false; // Reseta a flag de salto ao aterrar com segurança
             }
 
-            anim.SetBool("IsRun", isMoving);
+            // Calcula a velocidade com base em se estás a pressionar as teclas de movimento
+            float targetSpeed = move.magnitude;
+
+            // Atualiza a Blend Tree suavemente. Se continuas a segurar as teclas, 'targetSpeed' será 1 (Run)
+            anim.SetFloat("Speed", targetSpeed, 0.15f, Time.deltaTime);
         }
     }
 }

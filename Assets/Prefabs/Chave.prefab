@@ -79,6 +79,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5ed2507fef89a394fa5ec9335a8ba56c, type: 3}
       insertIndex: -1
       addedObject: {fileID: 6689364346450688495}
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 5ed2507fef89a394fa5ec9335a8ba56c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2520862186220188935}
   m_SourcePrefab: {fileID: 100100000, guid: 5ed2507fef89a394fa5ec9335a8ba56c, type: 3}
 --- !u!1 &5330777419168124498 stripped
 GameObject:
@@ -106,3 +109,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.03220724, y: 0.13340409, z: 0.008913434}
   m_Center: {x: -0.0022144224, y: 0.018903814, z: 0.00056285365}
+--- !u!95 &2520862186220188935
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5330777419168124498}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 7ca0d6904f9e07d43a43fcec6a385463, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
