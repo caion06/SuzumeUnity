@@ -4402,19 +4402,23 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 0}
+    m_TransformParent: {fileID: 35419571}
     m_Modifications:
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: playOnAwake
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
+      propertyPath: autoRandomSeed
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: ShapeModule.m_Scale.x
-      value: 150
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: ShapeModule.m_Scale.z
-      value: 150
+      value: 25
       objectReference: {fileID: 0}
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: VelocityModule.y.scalar
@@ -4426,23 +4430,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: InitialModule.maxNumParticles
-      value: 1692
+      value: 1500
       objectReference: {fileID: 0}
     - target: {fileID: 2592804541004124395, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
-      value: 1000
+      value: 500
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 100
+      value: -0.9599991
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 32.2
+      value: 32.02
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 100
+      value: -0.8000002
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalRotation.w
@@ -4450,15 +4454,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalRotation.z
-      value: 0
+      value: -0
       objectReference: {fileID: 0}
     - target: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -8466,6 +8470,11 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1817525558}
   m_CullTransparentMesh: 1
+--- !u!4 &1819989808 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3046874337027577207, guid: 7c6c4845e3fb04249a6b22509f1c8339, type: 3}
+  m_PrefabInstance: {fileID: 919639473}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1839498763
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -10406,6 +10415,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7138333644030732876, guid: 018f7a154770a634e87a7d598ca90aaf, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1029253519}
+    - targetCorrespondingSourceObject: {fileID: 7138333644030732876, guid: 018f7a154770a634e87a7d598ca90aaf, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1819989808}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 018f7a154770a634e87a7d598ca90aaf, type: 3}
 --- !u!1660057539 &9223372036854775807
@@ -10414,7 +10426,6 @@ SceneRoots:
   m_Roots:
   - {fileID: 1816665500}
   - {fileID: 9063802756324985277}
-  - {fileID: 919639473}
   - {fileID: 610516467}
   - {fileID: 1385328667}
   - {fileID: 137535196}
