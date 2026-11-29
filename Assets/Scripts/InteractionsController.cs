@@ -6,7 +6,9 @@ using UnityEngine.UI;
 public class InteractionsController : MonoBehaviour
 {
     public GameObject configuracoes; // Painel do menu de configurações
-    public Image shinebackground;    // Camada escura sobreposta para simular o controle de brilho
+    public Image shinebackground; // Camada escura sobreposta para simular o controle de brilho
+    public AudioSource som; // Componente Unity para desativar ou ativar o volume
+    public GameObject video;
 
     // Carrega a cena do jogo (índice 1 no Build Settings)
     public void InitialGame()
@@ -57,6 +59,18 @@ public class InteractionsController : MonoBehaviour
         cor.a = 0f;
 
         shinebackground.color = cor;
+    }
+
+    // Deixa o volume do componente AudioSource no 0%; ou seja, desativa o volume
+    public void SoundStop()
+    {
+        som.volume = 0f;
+    }
+
+    // Deixa o volume do componente AudioSource em 50%; ou seja, ativa novamente o volume
+    public void SoundStart()
+    {
+        som.volume = 0.5f;
     }
 
     // Fecha o jogo tanto no modo de teste do Editor quanto no executável final (Build)

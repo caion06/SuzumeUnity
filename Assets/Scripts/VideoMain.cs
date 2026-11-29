@@ -8,7 +8,6 @@ public class VideoMain : MonoBehaviour
     private VideoPlayer videoPlayer;
     [SerializeField]private GameObject fhater;
     [SerializeField] private AudioSource audioSource;
-    public bool qualquer;
 
     // Configura o evento de conclusão do vídeo e pausa o áudio principal ao iniciar
     private void Start()
